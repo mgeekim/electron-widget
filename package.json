@@ -1,0 +1,48 @@
+{
+  "name": "electron-widget",
+  "version": "0.1.0",
+  "description": "Windows 11 테스트용 Electron 위젯 - UI/IPC/시스템 연동 동작 검증",
+  "main": "src/main.js",
+  "author": "MK",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "start:wsl": "electron . --no-sandbox",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.test.electron-widget",
+    "productName": "ElectronWidget",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "build/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png"
+    }
+  }
+}

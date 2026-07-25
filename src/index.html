@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'"
+    />
+    <title>ElectronWidget</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 상단 드래그 바 -->
+    <header class="titlebar">
+      <span class="title">
+        <svg class="title-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+          <path d="M9 3h6M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        테스트 위젯
+      </span>
+      <div class="titlebar-actions">
+        <button id="btn-top" class="icon-btn" title="항상 위 토글" aria-label="항상 위 토글">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M16 9V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v5c0 1.66-1.34 3-3 3v2h5.97v6l1 1 1-1v-6H19v-2c-1.66 0-3-1.34-3-3z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="btn-quit" class="icon-btn" title="종료" aria-label="종료">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+            <path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 1. 입력값 → 결과 -->
+      <section class="card">
+        <h2>입력값 → 결과 (IPC)</h2>
+        <div class="row">
+          <input id="echo-input" type="text" placeholder="텍스트 입력" />
+          <button id="btn-echo" class="primary">실행</button>
+        </div>
+        <pre id="echo-result" class="result">결과가 여기에 표시됩니다.</pre>
+      </section>
+
+      <!-- 2. 시스템 정보 -->
+      <section class="card">
+        <h2>시스템 정보</h2>
+        <button id="btn-sysinfo" class="primary">조회</button>
+        <pre id="sysinfo-result" class="result">—</pre>
+      </section>
+
+      <!-- 3. 알림 / 클립보드 -->
+      <section class="card">
+        <h2>알림 · 클립보드</h2>
+        <div class="row">
+          <button id="btn-notify" class="primary">알림 보내기</button>
+          <button id="btn-clip-write">클립보드 복사</button>
+          <button id="btn-clip-read">붙여넣기 읽기</button>
+        </div>
+        <pre id="clip-result" class="result">—</pre>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span id="status">준비됨</span>
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
