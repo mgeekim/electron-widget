@@ -1,6 +1,6 @@
 {
   "name": "electron-widget",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Windows 11 테스트용 Electron 위젯 - UI/IPC/시스템 연동 동작 검증",
   "main": "src/main.js",
   "author": "MK <64mingn@gmail.com>",
