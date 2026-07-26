@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Windows 11 테스트용 Electron 위젯 - UI/IPC/시스템 연동 동작 검증",
   "main": "src/main.js",
-  "author": "MK",
+  "author": "MK <64mingn@gmail.com>",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -39,10 +39,11 @@
     },
     "linux": {
       "target": [
-        "AppImage"
+        "deb"
       ],
       "category": "Utility",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "maintainer": "MK <64mingn@gmail.com>"
     }
   }
 }

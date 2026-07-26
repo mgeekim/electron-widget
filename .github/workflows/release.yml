@@ -32,15 +32,13 @@ jobs:
 
       - name: Build distributable (current OS)
         run: npm run dist
-        env:
-          # softprops/action-gh-release가 업로드하므로 electron-builder는 publish 안 함
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Windows: NSIS 설치본 + 포터블 exe / Linux: .deb (Ubuntu 20.04+)
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/*.exe
-            dist/*.AppImage
+            dist/*.deb
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
