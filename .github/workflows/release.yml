@@ -31,7 +31,9 @@ jobs:
         run: npm ci
 
       - name: Build distributable (current OS)
-        run: npm run dist
+        # electron-builder 자체 publish는 끈다(softprops가 Release 업로드 담당).
+        # 끄지 않으면 CI+태그에서 GH_TOKEN을 요구하며 실패한다.
+        run: npm run dist -- --publish never
 
       # Windows: NSIS 설치본 + 포터블 exe / Linux: .deb (Ubuntu 20.04+)
       - name: Upload to GitHub Release
