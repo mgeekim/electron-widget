@@ -7,14 +7,48 @@
   font-display: swap;
 }
 
+/* 팔레트: 다크 = Catppuccin Mocha (기본) */
+:root,
+:root[data-theme="dark"] {
+  --base: #1e1e2e;
+  --mantle: #181825;
+  --crust: #11111b;
+  --surface0: #313244;
+  --surface1: #45475a;
+  --surface2: #585b70;
+  --ctp-text: #cdd6f4;
+  --subtext: #a6adc8;
+  --overlay: #7f849c;
+  --mauve: #cba6f7;
+  --lavender: #b4befe;
+  --on-accent: var(--crust); /* 파스텔(밝은) 강조색 위의 어두운 글자 */
+}
+
+/* 팔레트: 라이트 = Catppuccin Latte */
+:root[data-theme="light"] {
+  --base: #eff1f5;
+  --mantle: #e6e9ef;
+  --crust: #dce0e8;
+  --surface0: #ccd0da;
+  --surface1: #bcc0cc;
+  --surface2: #acb0be;
+  --ctp-text: #4c4f69;
+  --subtext: #6c6f85;
+  --overlay: #7c7f93;
+  --mauve: #8839ef;
+  --lavender: #7287fd;
+  --on-accent: var(--base); /* 진한 강조색 위의 밝은 글자 */
+}
+
+/* 시맨틱 별칭 (테마 무관, 위 팔레트 변수를 참조) */
 :root {
-  --bg: #1e1e2e;
-  --card: #2a2a3c;
-  --text: #e4e4ef;
-  --muted: #9a9ab0;
-  --accent: #7c5cff;
-  --accent-hover: #6a4af0;
-  --border: #3a3a52;
+  --bg: var(--base);
+  --card: var(--surface0);
+  --text: var(--ctp-text);
+  --muted: var(--subtext);
+  --accent: var(--mauve);
+  --accent-hover: var(--lavender);
+  --border: var(--surface1);
 }
 
 * {
@@ -56,7 +90,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: #171725;
+  background: var(--mantle);
   border-bottom: 1px solid var(--border);
 }
 
@@ -93,11 +127,22 @@ body {
   justify-content: center;
 }
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface0);
   color: var(--text);
 }
 .icon-btn.active {
   color: var(--accent);
+}
+
+/* 테마 토글 아이콘: 다크에서는 해(→라이트로), 라이트에서는 달(→다크로) 표시 */
+.icon-moon {
+  display: none;
+}
+:root[data-theme="light"] .icon-sun {
+  display: none;
+}
+:root[data-theme="light"] .icon-moon {
+  display: inline-flex;
 }
 
 .content {
@@ -135,7 +180,7 @@ body {
 input[type="text"] {
   flex: 1;
   min-width: 100px;
-  background: #17171f;
+  background: var(--crust);
   border: 1px solid var(--border);
   color: var(--text);
   border-radius: 6px;
@@ -148,7 +193,7 @@ input[type="text"]:focus {
 }
 
 button {
-  background: #3a3a52;
+  background: var(--surface1);
   color: var(--text);
   border: none;
   border-radius: 6px;
@@ -158,10 +203,12 @@ button {
   transition: background 0.12s ease;
 }
 button:hover {
-  background: #46466a;
+  background: var(--surface2);
 }
 button.primary {
   background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
 }
 button.primary:hover {
   background: var(--accent-hover);
@@ -169,7 +216,7 @@ button.primary:hover {
 
 .result {
   margin-top: 8px;
-  background: #14141c;
+  background: var(--mantle);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 8px;
@@ -186,7 +233,7 @@ button.primary:hover {
 
 .statusbar {
   padding: 5px 12px;
-  background: #171725;
+  background: var(--mantle);
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 11px;

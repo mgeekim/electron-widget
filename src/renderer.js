@@ -94,5 +94,20 @@ $('btn-top').addEventListener('click', async () => {
 });
 $('btn-top').classList.add('active'); // 초기값 alwaysOnTop:true
 
+// 테마 토글 (Catppuccin Mocha=다크 / Latte=라이트), 선택은 localStorage에 저장
+const THEME_KEY = 'widget-theme';
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+$('btn-theme').addEventListener('click', () => {
+  const next =
+    document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  localStorage.setItem(THEME_KEY, next);
+  setStatus('테마: ' + (next === 'light' ? 'Latte (라이트)' : 'Mocha (다크)'));
+});
+
 // 종료
 $('btn-quit').addEventListener('click', () => api.quit());

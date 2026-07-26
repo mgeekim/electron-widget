@@ -21,6 +21,20 @@ app.setAppUserModelId(APP_ID);
 let mainWindow = null;
 let tray = null;
 
+// ─────────────────────────────────────────────────────────────
+// 위젯 창 설정 — 개발자는 여기 값만 바꾸면 됩니다.
+//   width/height : 창 크기(px)
+//   resizable    : true면 사용자가 창 크기를 드래그로 조절 가능
+//   minWidth/minHeight : resizable일 때 최소 크기
+// ─────────────────────────────────────────────────────────────
+const WIDGET = {
+  width: 460,
+  height: 680,
+  resizable: false,
+  minWidth: 360,
+  minHeight: 480,
+};
+
 // 별도 에셋 파일 없이 코드 내에서 트레이 아이콘 생성 (16x16 단색 사각형 PNG data URL)
 const TRAY_ICON_DATA_URL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOUlEQVR42mNgGAWjYBSMglEwCkbBKBgFo2AUjIJRMApGwSgYBaNgFIyCUTAKRsEoGAWjYBQMBQAAKvgAAeX8VJ8AAAAASUVORK5CYII=';
@@ -33,10 +47,12 @@ function createTrayIcon() {
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 360,
-    height: 480,
+    width: WIDGET.width,
+    height: WIDGET.height,
+    minWidth: WIDGET.minWidth,
+    minHeight: WIDGET.minHeight,
     frame: false, // frameless 위젯
-    resizable: false,
+    resizable: WIDGET.resizable,
     alwaysOnTop: true,
     skipTaskbar: false,
     show: false,
